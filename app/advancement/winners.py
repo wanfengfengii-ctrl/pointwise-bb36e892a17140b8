@@ -12,11 +12,10 @@ class FinalSlot:
 def place_winners(claims, accepted):
     slots = []
     missing = []
-    issued_order = sorted(claims, key=lambda claim: claim.match)
-    for slot, claim in zip(('left', 'right'), issued_order):
+    for claim in sorted(claims, key=lambda claim: claim.slot):
         result = accepted.get(claim.match)
         if result is None:
             missing.append(claim.match)
         else:
-            slots.append(FinalSlot(slot, result.winner, result.match, result.receipt))
+            slots.append(FinalSlot(claim.slot, result.winner, result.match, result.receipt))
     return tuple(slots), missing

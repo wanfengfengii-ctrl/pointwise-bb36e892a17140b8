@@ -59,7 +59,8 @@ def _read_blocking_starts(official, claims, read_starts):
     replaced = [claim for claim in official.claims if claim.match not in retained]
     if not replaced:
         return []
-    records = read_starts(official.meet).get('starts')
+    retired = [claim.match for claim in replaced]
+    records = read_starts(official.meet, retired).get('starts')
     if not isinstance(records, list):
         raise Unavailable('court start list unavailable')
     by_match = {}

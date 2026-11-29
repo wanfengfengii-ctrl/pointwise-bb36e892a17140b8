@@ -7,7 +7,7 @@ from app.court.receipts import get_result_receipt, get_start_receipt
 from app.court.results import record_result
 from app.court.starts import observed_starts, start_match
 from app.court.store import court_transaction, initialize_court_schema, open_court_store
-from app.court.tickets import issue_ticket, load_ticket
+from app.court.tickets import apply_replacements, issue_ticket, load_ticket
 from app.http import JsonHandler
 from app.support import RuleError, identifier
 
@@ -35,6 +35,7 @@ class CourtHandler(JsonHandler):
         if path == '/internal/tickets':
             return issue_ticket(db, meet, data)
         if path == '/internal/replacements':
+            apply_replacements(db, meet, data)
             return observed_starts(db, meet)
         if path == '/start':
             return start_match(db, meet, data)

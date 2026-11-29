@@ -1,7 +1,7 @@
 import json
 
 from app.court.receipts import StartReceipt, get_start_receipt
-from app.court.tickets import load_ticket
+from app.court.tickets import is_ticket_retired, load_ticket
 from app.support import RuleError, encode, identifier, pair_players
 
 
@@ -21,6 +21,8 @@ def start_match(db, meet, data):
         raise RuleError('ticket_not_found', 404)
     if ticket.ticket != token or ticket.players != players:
         raise RuleError('ticket_identity_conflict')
+    if is_ticket_retired(db, meet, match):
+        raise RuleError('ticket_retired')
     if get_start_receipt(db, meet, match=match) is not None:
         raise RuleError('already_started')
     receipt = StartReceipt(meet, match, request, token, players, f'start-{match}')

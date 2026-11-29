@@ -35,8 +35,8 @@ class LeagueHandler(JsonHandler):
     def _court(self, path, body=None):
         return request_json(self.server.court_url, path, body, key=self.server.link_key)
 
-    def _observed_starts(self, meet):
-        return self._court('/internal/replacements', {'meet': meet})
+    def _observed_starts(self, meet, retired):
+        return self._court('/internal/replacements', {'meet': meet, 'retired': retired})
 
     def _read_result(self, meet, match):
         return self._court(resource('/result', meet=meet, match=match))

@@ -14,6 +14,11 @@ def initialize_court_schema(db):
             body TEXT NOT NULL,
             PRIMARY KEY (meet, match)
         );
+        CREATE TABLE IF NOT EXISTS court_retirements (
+            meet TEXT NOT NULL,
+            match TEXT NOT NULL,
+            PRIMARY KEY (meet, match)
+        );
         CREATE TABLE IF NOT EXISTS court_starts (
             meet TEXT NOT NULL,
             match TEXT NOT NULL,

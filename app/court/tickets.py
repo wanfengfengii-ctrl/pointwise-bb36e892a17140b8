@@ -60,3 +60,22 @@ def issue_ticket(db, meet, data):
     db.execute('INSERT INTO court_tickets(meet, match, body) VALUES (?, ?, ?)',
                (meet, match, encode(candidate)))
     return candidate
+
+
+def is_ticket_retired(db, meet, match):
+    row = db.execute('SELECT 1 FROM court_retirements WHERE meet=? AND match=?',
+                     (meet, match)).fetchone()
+    return row is not None
+
+
+def apply_replacements(db, meet, data):
+    retired = data.get('retired')
+    if (not isinstance(retired, list)
+            or any(not isinstance(match, str) or not match for match in retired)):
+        raise RuleError('invalid_input', 400, 'retired must be a list of match ids')
+    started = {row['match'] for row in
+               db.execute('SELECT match FROM court_starts WHERE meet=?', (meet,))}
+    if any(match in started for match in retired):
+        return
+    db.executemany('INSERT OR IGNORE INTO court_retirements(meet, match) VALUES (?, ?)',
+                   [(meet, match) for match in retired])
