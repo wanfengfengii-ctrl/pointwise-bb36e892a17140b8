@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "api",
+  "setup": [],
+  "start": ["python3", "-B", "serve_local.py", "--host", "${POINTWISE_HOST}", "--port", "${POINTWISE_PORT}"],
+  "readiness_path": "/seeds?meet=xq-weekend",
+  "verify": ["python3", "-B", "check_project.py"],
+  "demo": ["python3", "-B", "-m", "unittest", "-v", "tests.test_draw.DrawTests.test_issue_semifinals", "tests.test_corrections.CorrectionTests.test_swap_live_pair", "tests.test_book.BookTests.test_restart_reclaims_original_book"]
+}
